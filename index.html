@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlgoMaster Pro — QCM Algorithmique en C</title>
+    <meta name="description" content="Plateforme d'entraînement QCM pour l'algorithmique en langage C : Tableaux, Fonctions, Chaînes, Dates.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ═══════════════════ HEADER ═══════════════════ -->
+    <header id="main-header">
+        <div class="header-inner">
+            <div class="logo" onclick="app.goHome()">
+                <div class="logo-icon"><i class="fas fa-microchip"></i></div>
+                <span class="logo-text">Algo<span class="accent">Master</span></span>
+                <span class="logo-badge">PRO</span>
+            </div>
+            <div class="header-stats" id="header-stats"></div>
+        </div>
+    </header>
+
+    <!-- ═══════════════════ MAIN ═══════════════════ -->
+    <main id="app">
+
+        <!-- ─────────── HOME VIEW ─────────── -->
+        <section id="home-view" class="view active">
+            <!-- Hero -->
+            <div class="hero">
+                <div class="hero-glow"></div>
+                <h1>Maîtrisez l'<span class="gradient-text">Algorithmique en C</span></h1>
+                <p class="hero-sub">Entraînez-vous module par module ou affrontez l'examen final de 100 questions en 1 heure.</p>
+            </div>
+
+            <!-- Difficulty Selector -->
+            <div class="section-label"><i class="fas fa-sliders-h"></i> NIVEAU DE DIFFICULTÉ</div>
+            <div class="difficulty-selector" id="difficulty-selector">
+                <button class="diff-btn active" data-diff="all" onclick="app.setDifficulty('all')">
+                    <i class="fas fa-globe"></i> Tous les niveaux
+                </button>
+                <button class="diff-btn" data-diff="facile" onclick="app.setDifficulty('facile')">
+                    <i class="fas fa-seedling"></i> Facile
+                </button>
+                <button class="diff-btn" data-diff="moyen" onclick="app.setDifficulty('moyen')">
+                    <i class="fas fa-fire"></i> Moyen
+                </button>
+                <button class="diff-btn" data-diff="difficile" onclick="app.setDifficulty('difficile')">
+                    <i class="fas fa-skull-crossbones"></i> Difficile
+                </button>
+            </div>
+
+            <!-- Modules -->
+            <div class="section-label"><i class="fas fa-book-open"></i> MODULES D'ENTRAÎNEMENT</div>
+            <div class="module-grid">
+                <!-- Bases du C -->
+                <div class="module-card" onclick="app.startQuiz('bases')">
+                    <div class="card-glow"></div>
+                    <div class="card-icon"><i class="fas fa-cubes"></i></div>
+                    <h3>Les Bases</h3>
+                    <p>Introduction, variables, printf/scanf, boucles et pointeurs de base.</p>
+                    <div class="card-meta">
+                        <span><i class="fas fa-list-ol"></i> 30 Q.</span>
+                        <span><i class="far fa-clock"></i> 20 min</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" id="prog-bases"></div></div>
+                    <div class="card-score" id="score-bases">—</div>
+                </div>
+
+                <!-- Card 1 -->
+                <div class="module-card" data-module="tableaux" onclick="app.startQuiz('tableaux')">
+                    <div class="card-glow"></div>
+                    <div class="card-icon"><i class="fas fa-layer-group"></i></div>
+                    <h3>Les Tableaux</h3>
+                    <p>Déclaration, allocation dynamique, tri, recherche</p>
+                    <div class="card-meta">
+                        <span><i class="fas fa-question-circle"></i> 30 questions</span>
+                        <span><i class="fas fa-clock"></i> 20 min</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" id="prog-tableaux"></div></div>
+                    <div class="card-score" id="score-tableaux">—</div>
+                </div>
+                <!-- Card 2 -->
+                <div class="module-card" data-module="fonctions" onclick="app.startQuiz('fonctions')">
+                    <div class="card-glow"></div>
+                    <div class="card-icon"><i class="fas fa-code-branch"></i></div>
+                    <h3>Les Fonctions</h3>
+                    <p>Prototypes, passage par adresse, récursivité</p>
+                    <div class="card-meta">
+                        <span><i class="fas fa-question-circle"></i> 30 questions</span>
+                        <span><i class="fas fa-clock"></i> 20 min</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" id="prog-fonctions"></div></div>
+                    <div class="card-score" id="score-fonctions">—</div>
+                </div>
+                <!-- Card 3 -->
+                <div class="module-card" data-module="chaines" onclick="app.startQuiz('chaines')">
+                    <div class="card-glow"></div>
+                    <div class="card-icon"><i class="fas fa-quote-right"></i></div>
+                    <h3>Les Chaînes</h3>
+                    <p>Manipulation, string.h, conversion, ctype.h</p>
+                    <div class="card-meta">
+                        <span><i class="fas fa-question-circle"></i> 30 questions</span>
+                        <span><i class="fas fa-clock"></i> 20 min</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" id="prog-chaines"></div></div>
+                    <div class="card-score" id="score-chaines">—</div>
+                </div>
+                <!-- Card 4 -->
+                <div class="module-card" data-module="dates" onclick="app.startQuiz('dates')">
+                    <div class="card-glow"></div>
+                    <div class="card-icon"><i class="fas fa-calendar-alt"></i></div>
+                    <h3>Dates & Heures</h3>
+                    <p>time.h, struct tm, strftime, calculs temporels</p>
+                    <div class="card-meta">
+                        <span><i class="fas fa-question-circle"></i> 30 questions</span>
+                        <span><i class="fas fa-clock"></i> 20 min</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" id="prog-dates"></div></div>
+                    <div class="card-score" id="score-dates">—</div>
+                </div>
+            </div>
+
+            <!-- Exam Final -->
+            <div class="section-label"><i class="fas fa-trophy"></i> EXAMEN FINAL</div>
+            <div class="exam-banner" onclick="app.startQuiz('final')">
+                <div class="exam-bg"></div>
+                <div class="exam-content">
+                    <div class="exam-left">
+                        <h2><i class="fas fa-shield-alt"></i> Challenge Final</h2>
+                        <p>100 questions • Tous les modules • 60 minutes chrono</p>
+                    </div>
+                    <button class="btn btn-glow" id="start-exam-btn">
+                        <i class="fas fa-play"></i> LANCER L'EXAMEN
+                    </button>
+                </div>
+            </div>
+
+            <!-- History -->
+            <div class="section-label"><i class="fas fa-history"></i> HISTORIQUE</div>
+            <div class="history-container" id="history-container">
+                <p class="empty-history">Aucun résultat pour l'instant. Lancez un QCM !</p>
+            </div>
+        </section>
+
+        <!-- ─────────── QUIZ VIEW ─────────── -->
+        <section id="quiz-view" class="view">
+            <div class="quiz-wrapper">
+                <!-- Top Bar -->
+                <div class="quiz-topbar">
+                    <div class="quiz-meta">
+                        <span class="quiz-module-label" id="quiz-module-label">MODULE</span>
+                        <span class="quiz-counter" id="quiz-counter">1 / 30</span>
+                    </div>
+                    <div class="quiz-timer" id="quiz-timer">
+                        <i class="fas fa-stopwatch"></i>
+                        <span id="timer-display">20:00</span>
+                    </div>
+                </div>
+
+                <!-- Progress -->
+                <div class="quiz-progress-track">
+                    <div class="quiz-progress-bar" id="quiz-progress-bar"></div>
+                </div>
+
+                <!-- Question Navigator (mini map) -->
+                <div class="quiz-navigator" id="quiz-navigator"></div>
+
+                <!-- Question Card -->
+                <div class="question-card" id="question-card">
+                    <div class="question-number" id="question-number">Q1</div>
+                    <h2 class="question-text" id="question-text"></h2>
+                    <div class="options-grid" id="options-grid"></div>
+                </div>
+
+                <!-- Footer Navigation -->
+                <div class="quiz-nav">
+                    <button class="btn btn-ghost" id="btn-prev" onclick="app.prevQuestion()">
+                        <i class="fas fa-arrow-left"></i> Précédent
+                    </button>
+                    <button class="btn btn-primary" id="btn-next" onclick="app.nextQuestion()">
+                        Suivant <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─────────── RESULTS VIEW ─────────── -->
+        <section id="result-view" class="view">
+            <div class="result-container">
+                <!-- Score Card -->
+                <div class="result-hero">
+                    <div class="score-ring" id="score-ring">
+                        <svg viewBox="0 0 120 120">
+                            <circle class="ring-bg" cx="60" cy="60" r="52"/>
+                            <circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="52"
+                                stroke-dasharray="326.73" stroke-dashoffset="326.73"/>
+                        </svg>
+                        <div class="score-value" id="score-value">0%</div>
+                    </div>
+                    <h2 class="result-title" id="result-title">Résultat</h2>
+                    <p class="result-subtitle" id="result-subtitle">0 / 0 bonnes réponses</p>
+                    <div class="result-stats">
+                        <div class="stat-box correct">
+                            <i class="fas fa-check-circle"></i>
+                            <span id="stat-correct">0</span>
+                            <small>Correctes</small>
+                        </div>
+                        <div class="stat-box wrong">
+                            <i class="fas fa-times-circle"></i>
+                            <span id="stat-wrong">0</span>
+                            <small>Erreurs</small>
+                        </div>
+                        <div class="stat-box skipped">
+                            <i class="fas fa-minus-circle"></i>
+                            <span id="stat-skipped">0</span>
+                            <small>Sans réponse</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="result-actions">
+                    <button class="btn btn-primary" onclick="app.goHome()">
+                        <i class="fas fa-home"></i> Retour à l'accueil
+                    </button>
+                    <button class="btn btn-outline" onclick="app.showReview()">
+                        <i class="fas fa-search"></i> Revoir les erreurs
+                    </button>
+                    <button class="btn btn-ghost" onclick="app.retryQuiz()">
+                        <i class="fas fa-redo"></i> Réessayer
+                    </button>
+                </div>
+
+                <!-- Review Section (hidden by default) -->
+                <div class="review-section hidden" id="review-section"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ═══════════════════ CONFIRM MODAL ═══════════════════ -->
+    <div class="modal-overlay hidden" id="modal-overlay">
+        <div class="modal-box" id="modal-box">
+            <h3 id="modal-title">Confirmer</h3>
+            <p id="modal-message">Êtes-vous sûr ?</p>
+            <div class="modal-actions">
+                <button class="btn btn-ghost" id="modal-cancel">Annuler</button>
+                <button class="btn btn-primary" id="modal-confirm">Confirmer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════ FOOTER ═══════════════════ -->
+    <footer>
+        <p>&copy; 2026 AlgoMaster Pro — Plateforme d'entraînement interne</p>
+    </footer>
+
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

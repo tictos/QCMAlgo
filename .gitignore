@@ -1,0 +1,12 @@
+# Outils et scripts de développement
+*.py
+*.txt
+*.pdf
+
+# Système
+.DS_Store
+Thumbs.db
+
+# Netlify et logs au cas où
+.netlify/
+*.log
