@@ -21,8 +21,6 @@ const app = {
     bases:     { label: 'Les Bases du C', icon: 'fa-cubes',        count: 30, time: 1200 },
     tableaux:  { label: 'Les Tableaux',   icon: 'fa-layer-group',  count: 30, time: 1200 },
     fonctions: { label: 'Les Fonctions',  icon: 'fa-code-branch',  count: 30, time: 1200 },
-    chaines:   { label: 'Les Chaînes',    icon: 'fa-quote-right',  count: 30, time: 1200 },
-    dates:     { label: 'Dates & Heures', icon: 'fa-calendar-alt', count: 30, time: 1200 },
     final:     { label: 'Examen Final',   icon: 'fa-trophy',       count: 100, time: 3600 }
   },
 
@@ -113,14 +111,13 @@ const app = {
 
     let pool = [];
     if (module === 'final') {
-      // 20 questions per module for a balanced 100-question exam (5 modules)
-      const modules = ['bases', 'tableaux', 'fonctions', 'chaines', 'dates'];
+      // 34 questions per module to reach roughly 102, then cap strictly at 100.
+      const modules = ['bases', 'tableaux', 'fonctions'];
       modules.forEach(m => {
         let mq = questionsDB.filter(q => q.module === m);
-        // Examen Final : On ignore le filtre de difficulté pour forcer un vrai mix !
-        pool = pool.concat(this.shuffle(mq).slice(0, 20));
+        pool = pool.concat(this.shuffle(mq).slice(0, 34));
       });
-      pool = this.shuffle(pool);
+      pool = this.shuffle(pool).slice(0, 100);
       this.timeRemaining = config.time; // 1h
     } else {
       let mq = questionsDB.filter(q => q.module === module);
@@ -428,7 +425,7 @@ const app = {
   // ══════════════════ UI UPDATES ══════════════════
   updateHeaderStats() {
     const best = JSON.parse(localStorage.getItem('algo_best') || '{}');
-    const modules = ['bases', 'tableaux', 'fonctions', 'chaines', 'dates'];
+    const modules = ['bases', 'tableaux', 'fonctions'];
     const scores = modules.map(m => best[m] || 0);
     const avg = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
     const validated = scores.filter(s => s >= 70).length;
@@ -440,14 +437,14 @@ const app = {
       </div>
       <div class="stat-pill">
         <span class="lbl">Modules</span>
-        <span class="val">${validated}/5</span>
+        <span class="val">${validated}/3</span>
       </div>
     `;
   },
 
   updateModuleCards() {
     const best = JSON.parse(localStorage.getItem('algo_best') || '{}');
-    const modules = ['bases', 'tableaux', 'fonctions', 'chaines', 'dates'];
+    const modules = ['bases', 'tableaux', 'fonctions'];
 
     modules.forEach(m => {
       const score = best[m] || 0;
