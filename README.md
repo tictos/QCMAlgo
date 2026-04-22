@@ -27,12 +27,10 @@ Elle offre un design sombre "Cyber-Learning" très visuel, garantissant une rét
 
 ## ✨ Fonctionnalités
 
-- **5 Modules d'apprentissage exhaustifs :**
+- **3 Modules d'apprentissage exhaustifs :**
   - 🧊 **Les Bases :** Variables, boucles, opérateurs et printf/scanf.
   - 📚 **Les Tableaux :** Tableaux 1D, 2D et allocation dynamique.
   - 🔄 **Les Fonctions :** Passage par pointeur, récursivité complexe, pointeur de fonctions.
-  - 🔤 **Les Chaînes de caractères :** Sécurité (fgets, strtol) et librairies (string.h).
-  - ⏳ **Dates et Heures :** Implémentations expertes via `time.h`.
 - **Modes d'entraînement dynamiques :**
   - Pratique par module thématique (30 questions pour 20 minutes)
   - Sélecteur de Difficulté : Facile, Moyen, Difficile, ou Tous !
